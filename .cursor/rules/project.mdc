@@ -1,0 +1,49 @@
+---
+alwaysApply: true
+---
+
+# Project Context & Rules
+
+## Technical Stack
+
+- **Platform:** Cloudflare Workers (Model: export default { fetch, queue }).
+- **Database:** Cloudflare D1 (SQLite). Access via env.DB.
+- **ORM:** Drizzle ORM. Schema definitions in src/db/schema.ts.
+- **Validation:** Zod. All endpoints MUST use the zValidator middleware.
+- **AI:** Cloudflare Workers AI (@cloudflare/ai).
+- **Language:** TypeScript (Strict).
+- **Framework:** TanStack Start (Vite + React). DO NOT suggest Next.js patterns. Hono (v4+). Use c.json(), c.req.valid('json').
+- **Runtime:** Cloudflare Workers. NO Node.js APIs (fs, child_process). Use c.env for environment variables.
+- **Styling:** Tailwind CSS + Shadcn UI.
+- **AI Models:**
+  _ Creative Text: Use @cf/openai/gpt-oss-120b.
+  _ Reasoning/Logic: Use @cf/deepseek-ai/deepseek-r1-distill-qwen-32b. \* Always offload AI tasks >5s to Cloudflare Queues. \
+  This file acts as an automated "Tech Lead," preventing the AI from suggesting incompatible code (like using fs.readFileSync or Next.js getServerSideProps).
+
+## Architecture & Patterns
+
+1. **Monorepo Structure:**
+   - src/api: Hono application (Synchronous REST API).
+   - src/consumers: Queue Consumers (Asynchronous background jobs).
+   - src/lib: Shared logic (Stripe, AI helpers, Drizzle config).
+2. **Environment Variables:**
+   - NEVER use process.env. Access env vars via Hono Context (c.env) or Worker Env interface.
+3. **Database Access:**
+   - Use drizzle-orm/d1.
+   - Always define a Zod schema for insert/select operations alongside the Drizzle schema.
+   - Timestamps: Store as integer (Unix epoch) for better SQLite compatibility.
+4. **Error Handling:**
+   - Use Hono's onError.
+   - Return structured JSON errors: { success: false, error: "message", code: "ERROR_CODE" }.
+
+## Specific Implementation Guidelines
+
+- **Stripe:** When handling webhooks, ALWAYS verify the signature using the Web Crypto API compatible implementation. Do not use Node.js crypto module directly if it breaks the Workers runtime.
+- **AI Integration:** When using Llama 3, utilize the system prompt to enforce JSON output where possible. Handle 429 (Rate Limit) errors from Workers AI by throwing an error that triggers a Queue retry.
+- **Queues:** Define a strict type interface for Queue messages in src/types/queue.ts.
+
+## Prohibited Patterns
+
+- Do not use express or fastify.
+- Do not use prisma (too large for Workers).
+- Do not use fs (File System) module; use R2 for storage.

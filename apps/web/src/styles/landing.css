@@ -1,0 +1,293 @@
+/* DevGrowth Landing Page Styles */
+/* Dracula-inspired color palette with premium effects */
+
+/* CSS Custom Properties */
+:root {
+  /* Primary Backgrounds */
+  --bg-deep: #0d0d14;
+  --bg-primary: #1a1b26;
+  --bg-surface: #282a36;
+  --bg-elevated: #44475a;
+
+  /* Accent Colors */
+  --accent-primary: #bd93f9;
+  --accent-cyan: #8be9fd;
+  --accent-pink: #ff79c6;
+  --accent-green: #50fa7b;
+  --accent-orange: #ffb86c;
+  --accent-red: #ff5555;
+  --accent-yellow: #f1fa8c;
+
+  /* Text */
+  --text-primary: #f8f8f2;
+  --text-muted: #6272a4;
+
+  /* Dracula Semantic Colors */
+  --dracula-background: #282a36;
+  --dracula-currentLine: #44475a;
+  --dracula-foreground: #f8f8f2;
+  --dracula-comment: #6272a4;
+  --dracula-cyan: #8be9fd;
+  --dracula-green: #50fa7b;
+  --dracula-orange: #ffb86c;
+  --dracula-pink: #ff79c6;
+  --dracula-purple: #bd93f9;
+  --dracula-red: #ff5555;
+  --dracula-yellow: #f1fa8c;
+}
+
+/* Tailwind-compatible Dracula color utilities */
+.bg-dracula-background { background-color: #282a36; }
+.bg-dracula-currentLine { background-color: #44475a; }
+.bg-dracula-foreground { background-color: #f8f8f2; }
+.bg-dracula-comment { background-color: #6272a4; }
+.bg-dracula-cyan { background-color: #8be9fd; }
+.bg-dracula-green { background-color: #50fa7b; }
+.bg-dracula-orange { background-color: #ffb86c; }
+.bg-dracula-pink { background-color: #ff79c6; }
+.bg-dracula-purple { background-color: #bd93f9; }
+.bg-dracula-red { background-color: #ff5555; }
+.bg-dracula-yellow { background-color: #f1fa8c; }
+
+.text-dracula-background { color: #282a36; }
+.text-dracula-currentLine { color: #44475a; }
+.text-dracula-foreground { color: #f8f8f2; }
+.text-dracula-comment { color: #6272a4; }
+.text-dracula-cyan { color: #8be9fd; }
+.text-dracula-green { color: #50fa7b; }
+.text-dracula-orange { color: #ffb86c; }
+.text-dracula-pink { color: #ff79c6; }
+.text-dracula-purple { color: #bd93f9; }
+.text-dracula-red { color: #ff5555; }
+.text-dracula-yellow { color: #f1fa8c; }
+
+.border-dracula-background { border-color: #282a36; }
+.border-dracula-currentLine { border-color: #44475a; }
+.border-dracula-foreground { border-color: #f8f8f2; }
+.border-dracula-comment { border-color: #6272a4; }
+.border-dracula-cyan { border-color: #8be9fd; }
+.border-dracula-green { border-color: #50fa7b; }
+.border-dracula-orange { border-color: #ffb86c; }
+.border-dracula-pink { border-color: #ff79c6; }
+.border-dracula-purple { border-color: #bd93f9; }
+.border-dracula-red { border-color: #ff5555; }
+.border-dracula-yellow { border-color: #f1fa8c; }
+
+/* Shadow utilities for Dracula */
+.shadow-dracula-purple\/10 { --tw-shadow-color: rgba(189, 147, 249, 0.1); }
+.shadow-dracula-pink\/10 { --tw-shadow-color: rgba(255, 121, 198, 0.1); }
+
+/* Gradient utilities */
+.from-dracula-purple { --tw-gradient-from: #bd93f9; }
+.to-dracula-pink { --tw-gradient-to: #ff79c6; }
+.to-dracula-cyan { --tw-gradient-to: #8be9fd; }
+.via-dracula-pink { --tw-gradient-via: #ff79c6; }
+
+/* Floating animation for particles */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-40px) translateX(-10px);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translateY(-20px) translateX(20px);
+    opacity: 0.7;
+  }
+}
+
+.animate-float {
+  animation: float 15s ease-in-out infinite;
+}
+
+/* Glow pulse animation */
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.3;
+    filter: blur(60px);
+  }
+  50% {
+    opacity: 0.6;
+    filter: blur(80px);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+/* Gradient text animation */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Section reveal animations */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-up {
+  animation: reveal-up 0.8s ease-out forwards;
+}
+
+/* Stagger delays for reveal animations */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-1000 { animation-delay: 1000ms; }
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(40, 42, 54, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(68, 71, 90, 0.5);
+}
+
+/* Gradient border effect */
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-pink), var(--accent-cyan));
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gradient-border:hover::before {
+  opacity: 1;
+}
+
+/* Button glow effect */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  filter: blur(20px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.btn-glow:hover::before {
+  opacity: 0.6;
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.02;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-elevated);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* Selection styling */
+::selection {
+  background: var(--accent-primary);
+  color: var(--bg-deep);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* Responsive typography */
+@media (max-width: 768px) {
+  .hero-headline {
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

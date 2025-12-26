@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "devgrowth": {
+      "command": "npx",
+      "args": ["@devgrowth/mcp-server"],
+      "env": {
+        "DEVGROWTH_API_URL": "https://api.devgrowth.app",
+        "DEVGROWTH_API_TOKEN": "your-api-token-here"
+      }
+    }
+  }
+}
+

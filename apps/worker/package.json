@@ -1,0 +1,32 @@
+{
+  "name": "@devgrowth/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "tsc --noEmit",
+    "deploy": "wrangler deploy",
+    "db:push": "wrangler d1 migrations apply marketing_hub_db --local",
+    "db:push:prod": "wrangler d1 migrations apply marketing_hub_db --remote",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@devgrowth/db": "workspace:*",
+    "@devgrowth/shared": "workspace:*",
+    "@hono/zod-validator": "^0.4.2",
+    "better-auth": "^1.2.0",
+    "cheerio": "^1.0.0",
+    "drizzle-orm": "^0.45.0",
+    "hono": "^4.7.0",
+    "nanoid": "^5.0.9",
+    "stripe": "^17.0.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241230.0",
+    "drizzle-kit": "^0.31.8",
+    "typescript": "^5.7.2",
+    "wrangler": "^3.114.16"
+  }
+}

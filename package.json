@@ -1,0 +1,28 @@
+{
+  "name": "devgrowth",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --parallel --filter ./apps/* dev",
+    "dev:web": "pnpm --filter @devgrowth/web dev",
+    "dev:worker": "pnpm --filter @devgrowth/worker dev",
+    "build": "pnpm --parallel --filter ./apps/* build",
+    "build:web": "pnpm --filter @devgrowth/web build",
+    "build:worker": "pnpm --filter @devgrowth/worker build",
+    "deploy": "pnpm --parallel --filter ./apps/* deploy",
+    "db:generate": "pnpm --filter @devgrowth/db db:generate",
+    "db:push": "pnpm --filter @devgrowth/worker db:push",
+    "db:studio": "pnpm --filter @devgrowth/db db:studio",
+    "lint": "pnpm --parallel -r lint",
+    "format": "pnpm --parallel -r format",
+    "typecheck": "pnpm --parallel -r typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "wrangler": "^4.56.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

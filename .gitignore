@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+dist-ssr/
+.output/
+.nitro/
+.vinxi/
+.tanstack/
+*.tsbuildinfo
+
+# Cloudflare
+.wrangler/
+.dev.vars
+.mf/
+
+# Environment files
+.env
+.env.*
+!.env.example
+*.local
+
+# IDE & OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Testing
+coverage/
+.nyc_output/
+
+# Misc
+*.local
+count.txt
+todos.json
+mcp-todos.json
+

@@ -1,0 +1,29 @@
+{
+  "projectName": "web",
+  "mode": "file-router",
+  "typescript": true,
+  "tailwind": true,
+  "packageManager": "npm",
+  "addOnOptions": {
+    "drizzle": {
+      "database": "sqlite"
+    }
+  },
+  "git": true,
+  "version": 1,
+  "framework": "react-cra",
+  "chosenAddOns": [
+    "eslint",
+    "cloudflare",
+    "start",
+    "drizzle",
+    "mcp",
+    "shadcn",
+    "compiler",
+    "sentry",
+    "tanstack-query",
+    "form",
+    "tanchat",
+    "store"
+  ]
+}

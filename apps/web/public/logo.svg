@@ -1,0 +1,21 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#bd93f9"/>
+      <stop offset="100%" style="stop-color:#ff79c6"/>
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8be9fd"/>
+      <stop offset="100%" style="stop-color:#50fa7b"/>
+    </linearGradient>
+  </defs>
+  <!-- Background rounded square -->
+  <rect width="512" height="512" rx="96" fill="url(#logoGradient)"/>
+  <!-- D letter with growth arrow -->
+  <path d="M160 128h100c66.274 0 120 53.726 120 120v16c0 66.274-53.726 120-120 120H160V128z" fill="#f8f8f2"/>
+  <path d="M200 168h60c44.183 0 80 35.817 80 80v16c0 44.183-35.817 80-80 80h-60V168z" fill="url(#logoGradient)"/>
+  <!-- Growth arrow -->
+  <path d="M340 100l60 0l0 60" stroke="url(#accentGradient)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 100l-80 80" stroke="url(#accentGradient)" stroke-width="16" stroke-linecap="round"/>
+</svg>
+

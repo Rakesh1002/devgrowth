@@ -1,0 +1,15 @@
+# DevGrowth robots.txt
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://devgrowth.app/sitemap.xml
+
+# Disallow admin/api routes
+Disallow: /api/
+Disallow: /demo/
+
+# Allow search engines to crawl all public content
+Allow: /tools/
+Allow: /guides/
+Allow: /compare/

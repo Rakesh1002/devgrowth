@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "devgrowth-web",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "dist/server/index.js",
+  "assets": {
+    "directory": "dist/client",
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "APP_URL": "https://devgrowth-web.comfyfw.workers.dev",
+    "API_URL": "https://devgrowth-api.comfyfw.workers.dev",
+  },
+}
